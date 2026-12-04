@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" class="v-magazine">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How FaceOnLive Verifies Identity: A Step-by-Step Walkthrough</title>
+<meta name="description" content="Notes on how FaceOnLive checks a person remotely: ID document capture, liveness, face match, AML screening, and where manual review still steps in.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="brandonmishock">
+<link rel="canonical" href="https://brandonmishock.github.io/how-it-works/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FaceOnLive">
+<meta property="og:title" content="How FaceOnLive Verifies Identity: A Step-by-Step Walkthrough">
+<meta property="og:description" content="Notes on how FaceOnLive checks a person remotely: ID document capture, liveness, face match, AML screening, and where manual review still steps in.">
+<meta property="og:url" content="https://brandonmishock.github.io/how-it-works/">
+<meta property="og:image" content="/assets/og-guide.svg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://brandonmishock.github.io/#site", "name": "FaceOnLive notes", "url": "https://brandonmishock.github.io/how-it-works/", "inLanguage": "en"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Start", "item": "/"}, {"@type": "ListItem", "position": 2, "name": "How it works", "item": "/how-it-works/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which documents can be checked?", "acceptedAnswer": {"@type": "Answer", "text": "Passports, national ID cards, driver licences and residence permits are supported."}}, {"@type": "Question", "name": "Does a person ever look at the result?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Hard cases like old documents, glare, poor lighting or possible twins can be routed to manual review."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>FaceOnLive notes</span></a>
+<nav class="top" aria-label="Pages"><a href="/">Start</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/checklist/">Checklist</a><a href="/faq/">FAQ</a></nav>
+<button class="theme" type="button" aria-label="Toggle colour theme">◐</button>
+</div></header>
+<div class="hero"><div class="wrap">
+<h1>From Selfie to Verified Customer: How FaceOnLive Checks Identity Step by Step</h1>
+<p class="lead">FaceOnLive confirms that a person is real, present, and the same one pictured on their ID. These notes follow one check from start to finish, in the order it happens.</p>
+<p><a class="cta" href="https://faceonlive.com/?utm_source=github&utm_medium=pages&utm_campaign=brandonmishock">Talk to the team about KYC</a>
+<a class="cta secondary" href="/how-it-works/">See how it works</a></p>
+<ul class="trust"><li>Handles passports, national IDs, driver licences and residence permits</li><li>Liveness check rejects a photo of a photo or a screen replay</li><li>AML, PEP and sanctions screening sits inside the same onboarding flow</li></ul>
+</div></div>
+<main id="main"><section class="block"><div class="wrap"><nav class="toc" aria-label="On this page"><strong>On this page</strong><ol><li><a href="#s0">What the customer actually sees</a></li><li><a href="#s1">Where the process struggles</a></li><li><a href="#s2">Why manual review stays in the loop</a></li><li><a href="#s3">Who tends to use it</a></li></ol></nav><h2 id="s0">What the customer actually sees</h2><p>From the customer's side it is two photos: the document, then a selfie. There is no account to create with a third party, and it all happens inside the app they are already using.</p><p>Good prompts matter more than people expect. Telling someone to move away from a window or hold the card flat saves a lot of retakes.</p></div></section><section class="block"><div class="wrap"><h2 id="s1">Where the process struggles</h2><p>Some inputs are simply hard. Very old documents, glare on the card, cropped photos and poor lighting all make reading and matching less reliable.</p><p>Identical twins are the other known weak spot, because two real faces can look close enough to confuse a comparison.</p></div></section><section class="block"><div class="wrap"><h2 id="s2">Why manual review stays in the loop</h2><p>Automation handles the clear cases quickly. The awkward ones, such as a worn passport or a borderline face match, are better judged by a person.</p><p>I would treat the reviewer queue as part of the design from the start, not as a patch added later.</p></div></section><section class="block"><div class="wrap"><h2 id="s3">Who tends to use it</h2><p>The usual buyers are fintech, crypto, marketplaces, gaming, telecom and HR onboarding. Each needs to know who is signing up before giving them access.</p><p>The common thread is remote sign-up, where nobody can look at the ID in person.</p></div></section><section class="block"><div class="wrap"><h2>Step by step</h2><ol class="steps"><li><h3>Add the check to your app</h3><p>A developer connects FaceOnLive through its API or its SDK for web and mobile. The check then runs inside your own sign-up screens.</p></li><li><h3>Capture the ID document</h3><p>The user picks a document type and photographs it. The document is read and checked, and a blurry or cropped shot can be sent back for a retake.</p></li><li><h3>Take a live selfie</h3><p>The user then takes a selfie with the camera. Liveness checks look for signs of a real person in front of the lens, so a printed photo or a replayed screen fails here.</p></li><li><h3>Match the face to the portrait</h3><p>The selfie is compared with the portrait printed on the document. If the two do not look like the same person, the check does not pass cleanly.</p></li><li><h3>Screen, decide, and review edge cases</h3><p>The person is screened against AML, PEP and sanctions lists, and the result comes back to your system. Unclear cases go to a human reviewer instead of an automatic yes or no.</p></li></ol></div></section><section class="block"><div class="wrap"><h2>Questions</h2><details><summary>Which documents can be checked?</summary><p>Passports, national ID cards, driver licences and residence permits are supported.</p></details><details><summary>Does a person ever look at the result?</summary><p>Yes. Hard cases like old documents, glare, poor lighting or possible twins can be routed to manual review.</p></details></div></section>
+<section class="block"><div class="wrap"><h2>Keep reading</h2><div class="next">
+<a href="/">Start<span>the process</span></a><a href="/checklist/">Checklist<span>the checks</span></a><a href="/faq/">FAQ<span>common questions</span></a>
+</div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+<p>Notes kept by brandonmishock. Tool: <a href="https://faceonlive.com">faceonlive.com</a></p>
+<p><a href="/">Start</a> · <a href="/how-it-works/">How it works</a> ·
+<a href="/checklist/">Checklist</a> · <a href="/faq/">FAQ</a></p>
+</div></footer>
+<script src="/assets/app.js" defer></script>
+</body>
+</html>
